@@ -11,3 +11,4 @@ assemblyai
 yt-dlp
 jsPDF
 gunicorn
+youtube-transcript-api
