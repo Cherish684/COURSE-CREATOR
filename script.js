@@ -2,7 +2,7 @@
 //  Course Creator AI — script.js
 // ============================================================
 
-const API_BASE = 'http://localhost:5000';
+const API_BASE = '';
 
 // ── State ──
 let currentCourse      = null;
