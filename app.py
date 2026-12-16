@@ -1,4 +1,5 @@
 from flask import Flask, request, jsonify, send_from_directory, session
+from flask import Flask, render_template, request, Response
 from flask_cors import CORS
 from groq import Groq
 import os, json, re, time, subprocess, tempfile, base64, mimetypes, uuid
@@ -17,6 +18,11 @@ load_dotenv()
 init_db()
 
 app = Flask(__name__, static_folder='.')
+app = Flask(__name__, static_folder='.')
+
+@app.route("/robots.txt")
+def robots():
+    return Response("User-agent: *\nAllow: /\n", mimetype="text/plain")
 app.secret_key = os.getenv("SECRET_KEY", "coursecreator_secret_2024")
 CORS(app, supports_credentials=True, origins="*")
 
