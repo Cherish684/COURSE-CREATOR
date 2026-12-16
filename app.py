@@ -18,7 +18,13 @@ load_dotenv()
 init_db()
 
 app = Flask(__name__, static_folder='.')
-app = Flask(__name__, static_folder='.')
+@app.before_request
+def block_sensitive_files():
+    p = request.path.lower()
+    if p == "/robots.txt":
+        return None
+    if p.endswith((".py", ".db", ".env", ".txt", ".pyc")) or "/." in p or "__pycache__" in p:
+        return "Not Found", 404
 
 @app.route("/robots.txt")
 def robots():
